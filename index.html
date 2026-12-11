@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Countdown Timer — count down to any date and time, live, in your browser. Everything runs locally.">
+  <title>Countdown Timer — Count down to anything</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">⏳ Countdown · No account needed</span>
+      <h1>Countdown <span>Timer</span></h1>
+      <p>Pick a date and time, and watch the days, hours, minutes and seconds tick down — live, privately, on your device. <br><em>Đếm ngược tới bất kỳ ngày giờ nào — nhập là chạy ngay.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statCreated">0</b><span>countdowns started</span></div>
+        <div class="stat"><b id="statLast">—</b><span>last event</span></div>
+        <div class="stat"><b id="statTarget">—</b><span>last target date</span></div>
+        <div class="stat"><b id="statRemaining">—</b><span>time left now</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your countdown</h2>
+        <div class="measure-grid">
+          <div class="field">
+            <label for="eventInput">Event name</label>
+            <input type="text" id="eventInput" value="New Year 2027" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="targetInput">Target date &amp; time</label>
+            <input type="datetime-local" id="targetInput" value="2027-01-01T00:00">
+            <div class="chips" id="quickChips">
+              <button type="button" data-quick="hour">+1 hour</button>
+              <button type="button" data-quick="tomorrow">Tomorrow 09:00</button>
+              <button type="button" data-quick="week">+7 days</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="startBtn" type="button">▶ Start countdown</button>
+          <button class="btn" id="clearBtn" type="button">Clear</button>
+        </div>
+
+        <div class="countdown" aria-live="polite">
+          <div class="time-box"><b id="daysValue">—</b><span>days</span></div>
+          <div class="time-box"><b id="hoursValue">—</b><span>hours</span></div>
+          <div class="time-box"><b id="minsValue">—</b><span>minutes</span></div>
+          <div class="time-box"><b id="secsValue">—</b><span>seconds</span></div>
+        </div>
+        <p class="category" id="countdownLabel">no countdown running yet</p>
+        <p class="muted" id="targetNote"></p>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-bar">
+            <span class="gauge-seg principal" id="progressFill"></span>
+          </div>
+          <div class="gauge-labels"><span id="progressNote">Progress —</span><span id="progressPct">—</span></div>
+        </div>
+
+        <div class="result-row">
+          <p class="muted" id="copyNote">Start a countdown, then copy it to share.</p>
+          <button class="btn primary small" id="copyBtn" type="button" disabled>📋 Copy</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Quick presets</h2>
+        <p class="muted">Tap one to load it into the countdown.</p>
+        <div class="presets" id="presetList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Recent countdowns</h2>
+        <ul class="history" id="historyList">
+          <li class="muted">Nothing started yet — your last 5 countdowns will show up here.</li>
+        </ul>
+        <button class="btn small" id="clearHistoryBtn" type="button">Clear history</button>
+      </section>
+
+      <section class="card">
+        <h2>Good to know</h2>
+        <ul class="tips">
+          <li>The countdown uses your device's clock, so it stays correct even if you close and reopen the page — your current countdown is saved on your device.</li>
+          <li>Vyce deploy day is 31 December 2026 at 14:00 — try the preset and watch it tick down.</li>
+          <li>Everything runs locally in this browser — no network, no account, nothing leaves your device.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All countdowns run locally in this browser — nothing is uploaded, saved, or sent anywhere. No account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
